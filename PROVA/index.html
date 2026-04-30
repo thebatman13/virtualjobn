@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VA PRO | Elite Enrollment Portal</title>
+    <!-- Premium Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Icons & Animation Library -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app-shell">
+        <!-- PERSISTENT PREMIUM HEADER -->
+        <header class="app-header" id="mainHeader">
+            <div class="header-inner">
+                <div class="brand">
+                    <span class="logo">VA <span class="accent">PRO</span></span>
+                </div>
+                <div class="status-indicator">
+                    <div class="live-pulse"></div>
+                    <span class="status-text">SECURE SESSION ACTIVE</span>
+                </div>
+            </div>
+            <!-- Dynamic Progress Bar -->
+            <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </header>
+
+        <!-- PAGE 1: "GALACTIC" LANDING -->
+        <section id="page-1" class="page active space-mode">
+            <div class="star-field"></div>
+            <div class="moon-container">
+                <img src="" class="moon-glow" alt="Moon">
+            </div>
+            
+            <div class="hero-content">
+                <div class="glass-badge">
+                    <i class="ph-fill ph-broadcast"></i>
+                    <span>NOW HIRING — 12 POSITIONS OPEN</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    WORK <span class="h-thin">SMARTER.</span><br>
+                    EARN <span class="h-bold">$200</span><br>
+                    <span class="h-dim">EVERY DAY.</span>
+                </h1>
+
+                <p class="hero-sub">
+                    Launch your career as an Elite Virtual Assistant. No fees. 
+                    Unlock a <span class="highlight">$350 onboarding bonus</span> and 
+                    a <span class="highlight">$1,000 equipment budget</span> today.
+                </p>
+
+                <div class="cta-container">
+                    <button class="btn-yellow-glow" onclick="nav(2)">
+                        START ENROLLMENT
+                        <i class="ph-bold ph-arrow-right"></i>
+                    </button>
+                    <div class="trust-grid">
+                        <span><i class="ph ph-shield-check"></i> SSL Secure</span>
+                        <span><i class="ph ph-clock"></i> 3 Min Process</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: CREATE PROFILE -->
+        <section id="page-2" class="page">
+            <div class="content-header">
+                <h1>Create your profile</h1>
+                <p>Ensure your details match your legal documentation.</p>
+            </div>
+            
+            <div class="premium-form">
+                <div class="input-box">
+                    <label>LEGAL FULL NAME</label>
+                    <input type="text" id="reg-name" placeholder="e.g. Jonathan Smith">
+                </div>
+                <div class="input-box">
+                    <label>EMAIL ADDRESS</label>
+                    <input type="email" id="reg-email" placeholder="name@email.com">
+                </div>
+                <div class="input-box">
+                    <label>PHONE NUMBER</label>
+                    <input type="tel" id="reg-phone" placeholder="+1 (555) 000-0000">
+                </div>
+                <div class="input-box">
+                    <label>RESIDENTIAL ADDRESS</label>
+                    <input type="text" id="reg-addr" placeholder="Street Address, Apt/Suite">
+                </div>
+                <div class="input-box">
+                    <label>STATE</label>
+                    <input type="text" id="reg-state" placeholder="e.g. California">
+                </div>
+                <button class="btn-action-black" onclick="nav(3)">CONTINUE &rarr;</button>
+            </div>
+        </section>
+
+        <!-- PAGE 3: IDENTITY VERIFICATION -->
+        <section id="page-3" class="page">
+            <div class="content-header">
+                <div class="flex-between">
+                    <h1>Verify your identity</h1>
+                    <div class="live-pill"><span class="dot"></span> LIVE</div>
+                </div>
+                <p>Upload a clear photo of your government-issued ID</p>
+            </div>
+
+            <div class="upload-labels">
+                <span>FRONT OF ID</span>
+                <span class="required">REQUIRED</span>
+            </div>
+            <div class="upload-zone" id="frontZone" onclick="document.getElementById('fileFront').click()">
+                <input type="file" id="fileFront" hidden onchange="handleFile('front')">
+                <div class="icon-svg-card"></div>
+                <h4 id="frontLabel">TAP TO UPLOAD FRONT</h4>
+            </div>
+
+            <div class="upload-labels">
+                <span>BACK OF ID</span>
+                <span class="required">REQUIRED</span>
+            </div>
+            <div class="upload-zone" id="backZone" onclick="document.getElementById('fileBack').click()">
+                <input type="file" id="fileBack" hidden onchange="handleFile('back')">
+                <div class="icon-svg-card"></div>
+                <h4 id="backLabel">TAP TO UPLOAD BACK</h4>
+            </div>
+
+            <div class="tips-glass">
+                <h5>PHOTO TIPS</h5>
+                <ul>
+                    <li><i class="ph-bold ph-check"></i> Make sure all 4 corners are visible</li>
+                    <li><i class="ph-bold ph-check"></i> Ensure the image is not blurry</li>
+                </ul>
+            </div>
+
+            <button class="btn-action-black" onclick="nav(4)">
+                <i class="ph ph-lock-key"></i> PROCEED TO FINAL VERIFICATION
+            </button>
+        </section>
+
+        <!-- PAGE 4: SECURITY -->
+        <section id="page-4" class="page no-pad">
+            <div class="security-banner">
+                <div class="shield-orb"><i class="ph ph-shield-check"></i></div>
+                <h2>SECURITY VERIFICATION</h2>
+                <small>END-TO-END ENCRYPTED DATA</small>
+            </div>
+
+            <div class="security-content">
+                <p class="compliance-info">Required for IRS Form 1099 compliance and budget release.</p>
+                <div class="ssn-input-area">
+                    <label>CONFIRM SOCIAL SECURITY NUMBER</label>
+                    <input type="password" id="reg-ssn" placeholder="XXX - XX - XXXX" maxlength="11">
+                    <div class="divider"></div>
+                </div>
+
+                <div class="auth-box">
+                    <div class="check-wrap">
+                        <input type="checkbox" id="auth-check">
+                        <span class="check-custom"></span>
+                    </div>
+                    <label for="auth-check">I AUTHORIZE IDENTITY VERIFICATION AND CERTIFY DATA IS TRUE.</label>
+                </div>
+
+                <button class="btn-activate" onclick="startSubmit()">ACTIVATE ACCOUNT</button>
+            </div>
+        </section>
+
+        <!-- PAGE 5: PROCESSING -->
+        <section id="page-5" class="page center">
+            <div class="loader-orbital">
+                <div class="loader-core"></div>
+            </div>
+            <h3>Securing Application</h3>
+            <p>Syncing with IRS documentation servers...</p>
+        </section>
+
+        <!-- PAGE 6: SUCCESS -->
+        <section id="page-6" class="page center">
+            <div class="success-ring"><i class="ph-bold ph-check"></i></div>
+            <h1 class="success-title">THANKS FOR APPLYING</h1>
+            <p>Onboarding funds release is pending review.</p>
+            <div class="ref-badge">Ref: <span id="finalRef">...</span></div>
+            <button class="btn-action-black" onclick="window.location.reload()">DONE</button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
